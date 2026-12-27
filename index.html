@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Confession For You</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: Georgia, serif;
+    color: #fff4ec;
+    background: radial-gradient(
+        circle, #512236, #25111f, #100911
+    );
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+    padding: 25px 10px;
+}
+
+.subtitle {
+    color: #e6a9b8;
+    font-family: Arial, sans-serif;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.description {
+    color: #d8bdc5;
+    line-height: 1.7;
+}
+
+.envelope {
+    position: relative;
+    width: 290px;
+    height: 180px;
+    margin: 65px auto 35px;
+    cursor: pointer;
+    perspective: 800px;
+    transition: transform .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-base {
+    position: absolute;
+    inset: 0;
+    background: #e6c5b9;
+    z-index: 1;
+}
+
+.letter {
+    position: absolute;
+    width: 86%;
+    height: 85%;
+    left: 7%;
+    bottom: 5%;
+    background: #fff8ef;
+    color: #613144;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-size: 17px;
+    transition: transform 1s;
+    z-index: 2;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #b76b7b;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #f1d9cc;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
+    transform-origin: top;
+    transition: transform .7s;
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #a42d4c;
+    display: grid;
+    place-items: center;
+    color: white;
+    z-index: 5;
+    font-size: 22px;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-120px);
+}
+
+button {
+    padding: 14px 25px;
+    border: 1px solid #bd7789;
+    border-radius: 30px;
+    background: #87384f;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #a34d63;
+}
+
+.card {
+    display: none;
+    background: #fff8ef;
+    color: #542a3b;
+    padding: 30px 20px;
+    max-width: 380px;
+    margin: auto;
+    animation: appear .8s ease;
+}
+
+.card.show {
+    display: block;
+}
+
+.message {
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+.reveal {
+    display: none;
+    margin-top: 25px;
+}
+
+.reveal.show {
+    display: block;
+    animation: appear .7s ease;
+}
+
+.punchline {
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    font-size: 34px;
+    color: #a52d50;
+    animation: shake .5s;
+}
+
+.gotcha {
+    font-size: 25px;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-5px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p class="subtitle">A PRIVATE CONFESSION</p>
+
+    <h1>For you, Angel.</h1>
+
+    <p class="description" id="intro">
+        There is something I've been meaning
+        to tell you for a while.
+    </p>
+
+    <div class="envelope" id="envelope">
+
+        <div class="envelope-base"></div>
+
+        <div class="letter">
+            A letter I've been meaning to give you...
+        </div>
+
+        <div class="envelope-front"></div>
+
+        <div class="flap"></div>
+
+        <div class="seal">♥</div>
+
+    </div>
+
+    <p id="tap">TAP THE SEAL TO OPEN</p>
+
+    <div class="card" id="card">
+
+        <h3>My dear Angel,</h3>
+
+        <p class="message">
+            There's something I've wanted
+            to tell you for a very long time...
+        </p>
+
+        <p>I just hope you're ready to hear it.</p>
+
+        <button id="continue">
+            I'M LISTENING...
+        </button>
+
+        <div class="reveal" id="reveal">
+
+            <div class="punchline">
+                I KNOW YOU ARE<br>
+                GAY! 😭
+            </div>
+
+            <div class="gotcha">
+               walai you're gay 😂😂
+            </div>
+
+            <p>
+                we both know how much you love me 
+                just live with it---your nigga. ❤️
+            </p>
+
+            <button onclick="location.reload()">
+                READ IT AGAIN
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+const card = document.getElementById("card");
+const intro = document.getElementById("intro");
+
+envelope.addEventListener("click", function() {
+
+    envelope.classList.add("open");
+
+    intro.textContent =
+        "Some words are easier to write than say...";
+
+    document.getElementById("tap").textContent =
+        "OPENING YOUR LETTER...";
+
+    setTimeout(function() {
+
+        envelope.classList.add("hidden");
+        document.getElementById("tap").classList.add("hidden");
+        card.classList.add("show");
+
+    }, 1000);
+
+});
+
+document.getElementById("continue")
+.addEventListener("click", function() {
+
+    this.classList.add("hidden");
+
+    const reveal = document.getElementById("reveal");
+
+    reveal.classList.add("show");
+
+});
+
+</script>
+
+</body>
+</html>
